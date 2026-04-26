@@ -4,7 +4,10 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen w-full pt-65 overflow-hidden" id="home">
+    <section
+      className="relative h-screen w-full pt-65 overflow-hidden"
+      id="home"
+    >
       {/* CLEAR IMAGE */}
       <img
         src="/bg3.jpeg"
@@ -58,6 +61,12 @@ export default function Hero() {
           Accédez rapidement aux meilleurs services près de chez vous en
           quelques clics.
         </motion.p>
+        <a
+          href="/annonces"
+          className="bg-orange-500 hover:bg-orange-600 text-white font-semibold w-50 ml-60 gap-40 h-13 rounded-lg transition cursor-pointer flex items-center justify-center mt-8"
+        >
+          Trouver un service
+        </a>
       </div>
     </section>
   );

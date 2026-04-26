@@ -7,9 +7,68 @@ export default function Navbar({
   showLinks = true,
   showAuth = true,
   showSidebar = true,
-  showCreate = true,
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    wilaya: "",
+    category: "",
+  });
+
+  const wilayas = [
+    "Alger",
+    "Oran",
+    "Blida",
+    "Constantine",
+    "Chlef",
+    "Annaba",
+    "Setif",
+    "Tlemcen",
+    "Bejaia",
+    "Sidi Bel Abbes",
+    "Batna",
+    "Tizi Ouzou",
+    "Skikda",
+    "Biskra",
+    "Tiaret",
+    "Bechar",
+    "Jijel",
+    "Guelma",
+    "Medea",
+    "Mostaganem",
+    "Ouargla",
+    "Relizane",
+    "Naama",
+    "Tindouf",
+    "Tipaza",
+    "M'Sila",
+    "Ain Defla",
+    "Tamanghasset",
+    "Saida",
+    "Ghriss",
+    "El Oued",
+    "Khenchela",
+    "Souk Ahras",
+    "Illizi",
+    "Bordj Bou Arreridj",
+    "Boumerdes",
+    "El Tarf",
+    "Mila",
+    "Adrar",
+    "Tissemsilt",
+    "El Bayadh",
+    "In Salah",
+    "In Guezzam",
+    "Touggourt",
+    "Djanet",
+    "El Meniaa",
+  ];
+  const categories = [
+    "Beauté",
+    "Plomberie",
+    "Électricité",
+    "Peinture",
+    "Mécanique",
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur shadow-sm">
@@ -71,7 +130,7 @@ export default function Navbar({
           <Icon icon="mdi:magnify" className="text-xl text-gray-500 mr-2" />
           <input
             type="search"
-            placeholder="Rechercher..."
+            placeholder="Catégoryie,wilaya,prix ..."
             className="outline-none w-40"
           />
         </div>
@@ -79,14 +138,13 @@ export default function Navbar({
         {/* RIGHT SIDE */}
         <div className="hidden md:flex items-center gap-3">
           {/* CREATE (Home only) */}
-          {showCreate && (
-            <a
-              href="/create-annonce"
-              className="border border-orange-500 text-orange-500 font-semibold px-4 py-2 rounded-lg hover:bg-orange-50 transition"
-            >
-              Créer une annonce
-            </a>
-          )}
+
+          <a
+            href="/create-annonce"
+            className="border border-orange-500 text-orange-500 font-semibold px-4 py-2 rounded-lg hover:bg-orange-50 transition"
+          >
+            Créer une annonce
+          </a>
 
           {/* LOGIN or AVATAR */}
           {showAuth ? (
@@ -138,6 +196,34 @@ export default function Navbar({
               className="w-full border p-2 rounded"
               placeholder="Prix max"
             />
+          </div>
+
+          <div className=" w-70 ml-5 space-y-4 ">
+            <select
+              value={filters.wilaya}
+              onChange={(e) =>
+                setFilters({ ...filters, wilaya: e.target.value })
+              }
+              className="w-full border p-2 rounded"
+            >
+              <option value="">Toutes les wilayas</option>
+              {wilayas.map((w) => (
+                <option key={w}>{w}</option>
+              ))}
+            </select>
+
+            <select
+              value={filters.category}
+              onChange={(e) =>
+                setFilters({ ...filters, category: e.target.value })
+              }
+              className="w-full border p-2 rounded"
+            >
+              <option value="">Toutes les catégories</option>
+              {categories.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
           </div>
 
           <div className="absolute bottom-0 w-full p-5 border-t">

@@ -8,12 +8,17 @@ import Testimonials from "../components/testimonials";
 export default function Home() {
   return (
     <div>
-      <Navbar />
+      <Navbar
+        showLinks={true}
+        showAuth={true}
+        showSidebar={true}
+        showCreate={true}
+      />
       <Hero />
       <Categories />
-      <PourquoiNous/>
-      <Testimonials/>
-      <Footer/>
+      <PourquoiNous />
+      <Testimonials />
+      <Footer />
     </div>
   );
 }

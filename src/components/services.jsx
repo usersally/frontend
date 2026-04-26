@@ -10,44 +10,54 @@ const categories = [
   { name: "Peinture", icon: "🎨" },
   { name: "Maçonnerie", icon: "⚙️" },
   { name: "Ménage", icon: "🧼" },
+  { name: "Beauté", icon: "💄" },
+  { name: "Livraison", icon: "🚚" },
+  { name: "Charpenterie", icon: "🪟" },
+  { name: "Baby sitting", icon: "👶" },
+  { name: "Jardinage", icon: " 🌱" },
 ];
 
 // Generate 6 annonces per category
-const generateServices = (category) => [
-  "Intervention rapide",
-  "À domicile",
-  "Professionnel",
-  "Pas cher",
-  "Urgence",
-  "Sur devis",
-].map((type) => ({
-  title: `${category} ${type}`,
-  description: `Service de ${category.toLowerCase()} - ${type.toLowerCase()}.`,
-  icon: categories.find(c => c.name === category)?.icon || "🔧",
-}));
+const generateServices = (category) =>
+  [
+    "Intervention rapide",
+    "À domicile",
+    "Professionnel",
+    "Pas cher",
+    "Urgence",
+    "Sur devis",
+  ].map((type) => ({
+    title: `${category} ${type}`,
+    description: `Service de ${category.toLowerCase()} - ${type.toLowerCase()}.`,
+    icon: categories.find((c) => c.name === category)?.icon || "🔧",
+  }));
 
 export default function CategoriesByRow() {
   return (
-    <section>
+    <section id="services">
       <div className="relative  py-8 overflow-hidden  bg-[#eee8e0]">
-   <motion.div 
-   className="flex gap-10 "
-    animate={{ x: ["0%", "-50%"] }} 
-    transition={{ repeat: Infinity, duration: 20, ease: "linear", }} >
-       {/* duplicate list for infinite effect */}
-        {[...categories, ...categories].map((cat, index) => ( <div key={index} className="flex flex-col items-center min-w-25 group border-amber-500" > 
-          <div className="w-25 h-20 rounded-full bg-[#d5cebf77] flex items-center justify-center text-3xl group-hover:scale-110 transition" > 
-            {cat.icon}
-             </div>
-              <p className=" text-sm text-amber-500 group-hover:text-white"> 
-                {cat.name} 
-                </p>
-                 </div> 
-                ))} 
-                </motion.div> 
-                </div>
+        <motion.div
+          className="flex gap-10 "
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+        >
+          {/* duplicate list for infinite effect */}
+          {[...categories, ...categories].map((cat, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center min-w-25 group border-amber-500"
+            >
+              <div className="w-25 h-20 rounded-full bg-[#d5cebf77] flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                {cat.icon}
+              </div>
+              <p className=" text-sm text-amber-500 group-hover:text-white">
+                {cat.name}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
       <div className="max-w-7xl mx-auto px-6 space-y-12">
-
         <h2 className="text-3xl font-bold text-gray-800">
           Nos services par catégorie
         </h2>
@@ -56,8 +66,7 @@ export default function CategoriesByRow() {
           const services = generateServices(cat.name);
 
           return (
-            <div key={i} className="space-y-3 " >
-
+            <div key={i} className="space-y-3 ">
               {/* HEADER */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -67,7 +76,7 @@ export default function CategoriesByRow() {
                   </h3>
                 </div>
 
-                <button className="text-xs px-3 py-1 border border-orange-500 text-orange-500 rounded-full hover:bg-orange-500 hover:text-white transition">
+                <button className="text-xs px-3 py-1 border border-orange-500 text-orange-500 rounded-full hover:bg-orange-500 hover:text-white transition cursor-pointer">
                   Voir plus →
                 </button>
               </div>
@@ -95,9 +104,7 @@ export default function CategoriesByRow() {
                   >
                     <div className="text-xl mb-1">{service.icon}</div>
 
-                    <h4 className="text-xs font-semibold">
-                      {service.title}
-                    </h4>
+                    <h4 className="text-xs font-semibold">{service.title}</h4>
 
                     <p className="text-[10px] text-gray-300 mt-1">
                       {service.description}
@@ -105,7 +112,6 @@ export default function CategoriesByRow() {
                   </div>
                 ))}
               </motion.div>
-
             </div>
           );
         })}
